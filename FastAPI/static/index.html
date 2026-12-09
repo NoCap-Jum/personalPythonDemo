@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汉字谜盒 · AI 字谜互动游戏</title>
+  <script>
+    /*
+      自动适配静态资源路径，三种情况都能跑：
+        1) 双击打开（file://）            → 相对路径 style.css / app.js
+        2) 访问 /static/index.html        → 相对路径
+        3) 访问 / （FastAPI 返回 index.html，静态目录挂载在 /static）→ /static/style.css
+      如果你的 FastAPI 挂载路径不是 /static，改下面这一行的 "/static/" 即可。
+    */
+    (function () {
+      var base =
+        location.protocol === "file:" || /\/static\//.test(location.pathname)
+          ? ""
+          : "/static/";
+
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = base + "style.css";
+      document.head.appendChild(link);
+
+      var script = document.createElement("script");
+      script.src = base + "app.js";
+      document.head.appendChild(script);
+    })();
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ============ 左侧：控制台 ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="游戏控制台">
+      <h1 class="brand">
+        <span class="brand-icon" aria-hidden="true">🎉</span>
+        <span>汉字谜盒控制台</span>
+      </h1>
+
+      <button type="button" class="btn-new" id="newGameBtn">
+        <span class="plus" aria-hidden="true">＋</span> 新建游戏
+      </button>
+
+      <p class="section-label" id="sessionLabel">游戏记录</p>
+      <ul class="session-list" id="sessionList" aria-labelledby="sessionLabel"></ul>
+      <p class="empty-tip" id="emptyTip" hidden>还没有游戏记录，点击上方「新建游戏」开始吧～</p>
+
+      <p class="mode-tip" id="modeTip" role="status"></p>
+    </aside>
+
+    <!-- ============ 中间：聊天区 ============ -->
+    <main class="chat" aria-label="游戏对话">
+      <header class="chat-header">
+        <button type="button" class="icon-btn mobile-only" id="toggleSidebar" aria-label="打开游戏记录" aria-expanded="false">☰</button>
+        <div class="chat-title">
+          <h2><span aria-hidden="true">🎉</span> 汉字谜盒</h2>
+          <p class="chat-meta" id="sessionMeta">会话创建 --</p>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="toggleInfo" aria-label="打开游戏简介" aria-expanded="false">ⓘ</button>
+      </header>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+      <form class="composer" id="chatForm" autocomplete="off">
+        <label class="sr-only" for="userInput">输入你的答案</label>
+        <input
+          type="text"
+          id="userInput"
+          name="answer"
+          placeholder="输入你的答案，或者问我更多题目～"
+          maxlength="60"
+        />
+        <button type="submit" class="btn-send" id="sendBtn" aria-label="发送">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M3.4 20.4 21 12 3.4 3.6 3.3 10.1 15 12 3.3 13.9z" fill="currentColor" />
+          </svg>
+        </button>
+      </form>
+    </main>
+
+    <!-- ============ 右侧：游戏简介 ============ -->
+    <aside class="info" id="info" aria-label="游戏简介">
+      <h2 class="info-title"><span aria-hidden="true">🎉</span> 游戏简介</h2>
+
+      <p class="info-lead">
+        汉字谜盒 是一款基于人工智能的字谜互动游戏，专为汉字爱好者设计。在这里，你将与 AI
+        机器人进行有趣的猜字挑战！
+      </p>
+
+      <h3 class="info-sub"><span aria-hidden="true">🧠</span> 核心玩法</h3>
+      <p class="info-text">
+        AI 会随机出一道经典字谜（如“一箭穿心”），你需要根据谜面提示猜出对应的汉字，AI
+        会根据你的回答给出相应的提示，并给出最终的答案。
+      </p>
+
+      <h3 class="info-sub"><span aria-hidden="true">✨</span> 特色功能</h3>
+      <ul class="info-list">
+        <li><strong>智能判题：</strong>AI 能判断你的答案是否正确，答对即鼓励，答错会温柔提示。</li>
+        <li><strong>贴心提示：</strong>遇到困难时提供线索，不会直接透露答案。</li>
+        <li><strong>无需挑战：</strong>每次出题完全随机，永不重复。</li>
+        <li><strong>会话记忆：</strong>游戏记录自动保存，随时回顾精彩对局。</li>
+      </ul>
+
+      <h3 class="info-sub"><span aria-hidden="true">🎯</span> 适合人群</h3>
+      <ul class="info-list plain">
+        <li>汉字文化爱好者</li>
+        <li>语文学习辅助工具</li>
+        <li>课堂教学演示素材</li>
+        <li>休闲娱乐解谜玩家</li>
+      </ul>
+
+      <p class="info-foot">快来挑战你的汉字智慧，在轻松互动中感受汉字的无穷魅力！</p>
+    </aside>
+
+    <div class="backdrop" id="backdrop" hidden></div>
+  </div>
+</body>
+</html>
