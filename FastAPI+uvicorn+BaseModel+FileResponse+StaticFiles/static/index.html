@@ -9,8 +9,8 @@
       自动适配静态资源路径，三种情况都能跑：
         1) 双击打开（file://）            → 相对路径 style.css / app.js
         2) 访问 /static/index.html        → 相对路径
-        3) 访问 / （FastAPI 返回 index.html，静态目录挂载在 /static）→ /static/style.css
-      如果你的 FastAPI 挂载路径不是 /static，改下面这一行的 "/static/" 即可。
+        3) 访问 / （FastAPI+uvicorn+BaseModel+FileResponse+StaticFiles 返回 index.html，静态目录挂载在 /static）→ /static/style.css
+      如果你的 FastAPI+uvicorn+BaseModel+FileResponse+StaticFiles 挂载路径不是 /static，改下面这一行的 "/static/" 即可。
     */
     (function () {
       var base =
