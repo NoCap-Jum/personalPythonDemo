@@ -94,7 +94,7 @@ sys_prompt = """
 # 创建与AI大模型交互的客户端对象
 client = OpenAI(api_key=os.environ["DeepSeek_API_KEY"], base_url="https://maas.qianwenaiapi.com/compatible-mode/v1")
 
-# 初始化会话信息,session_state用于保存会话信息
+# 初始化会话信息,session_state用于保存会话信息，session_state是Streamlit提供的用于保存会话状态的字典
 if "messages" not in st.session_state:
     st.session_state.messages = []
 if "nick_name" not in st.session_state:
